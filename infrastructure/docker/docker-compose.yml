@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ../nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend-service
+      - ai-service
+
+  backend-service:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db-postgres;Database=ProjectDb;User Id=postgres;Password=postgres_password;
+    depends_on:
+      - db-postgres
+      - redis-cache
+
+  ai-service:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.ai
+    environment:
+      - PORT=8000
+      - LOG_LEVEL=debug
+
+  db-postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ProjectDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    ports:
+      - "5432:5432"
+
+  redis-cache:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"

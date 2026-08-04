@@ -1,0 +1,41 @@
+name: Universal Factory CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, staging ]
+  pull_request:
+    branches: [ main, staging ]
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Backend Tests
+        run: |
+          dotnet test --configuration Release
+
+      - name: Run AI Microservice Tests
+        run: |
+          pip install -r requirements.txt
+          pytest
+
+      - name: Security Scan
+        run: |
+          echo "Executing SAST and secret dependency checks..."

@@ -1,0 +1,26 @@
+name: Security Validation
+
+on:
+  push:
+    branches: [ main, staging ]
+  pull_request:
+    branches: [ main, staging ]
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Secret Leakage Check
+        run: |
+          echo "Scanning codebase for hardcoded private keys or passwords..."
+          ! grep -rnI "BEGIN PRIVATE KEY" . --exclude-dir=.git
+          ! grep -rnI "AKIA[0-9A-Z]\{16\}" . --exclude-dir=.git
+          echo "Zero Secrets Leaked OK"
+
+      - name: Verify Configuration Policy
+        run: |
+          test -f SECURITY.md || exit 1
+          echo "Security Policy OK"

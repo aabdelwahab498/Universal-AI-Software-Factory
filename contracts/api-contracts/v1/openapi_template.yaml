@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Universal Software Factory API Contract Template
+  description: Canonical OpenAPI contract specification for project microservices.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local API Gateway
+
+paths:
+  /healthz:
+    get:
+      summary: Health Check Endpoint
+      responses:
+        '200':
+          description: Service Healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthCheckResponse'
+
+components:
+  schemas:
+    HealthCheckResponse:
+      type: object
+      required:
+        - status
+        - timestamp
+      properties:
+        status:
+          type: string
+          example: healthy
+        timestamp:
+          type: string
+          format: date-time
+          example: '2026-08-04T12:00:00Z'
+        version:
+          type: string
+          example: 1.0.0

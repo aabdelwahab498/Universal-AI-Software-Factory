@@ -1,0 +1,46 @@
+name: Factory Structure Validation
+
+on:
+  push:
+    branches: [ main, staging ]
+  pull_request:
+    branches: [ main, staging ]
+
+jobs:
+  validate-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Factory Core Structure
+        run: |
+          test -d factory-core/standards || exit 1
+          test -d factory-core/rules || exit 1
+          test -d factory-core/workflows || exit 1
+          test -d factory-core/commands || exit 1
+          test -d factory-core/memory-engine || exit 1
+          echo "Factory Core Structure OK"
+
+      - name: Validate AI Agents Existence
+        run: |
+          test -d agents/architect-agent || exit 1
+          test -d agents/project-analyzer-agent || exit 1
+          test -d agents/factory-orchestrator-agent || exit 1
+          test -d agents/factory-quality-inspector-agent || exit 1
+          test -d agents/frontend-agent || exit 1
+          test -d agents/backend-agent || exit 1
+          test -d agents/ai-agent || exit 1
+          test -d agents/flutter-agent || exit 1
+          test -d agents/database-agent || exit 1
+          test -d agents/security-agent || exit 1
+          test -d agents/qa-agent || exit 1
+          echo "All 11 AI Agents OK"
+
+      - name: Validate Project Templates
+        run: |
+          test -d projects/_template || exit 1
+          test -f projects/_template/PROJECT_CONTEXT.md || exit 1
+          test -f projects/_template/ARCHITECTURE.md || exit 1
+          test -f projects/_template/SESSION_RESUME_REPORT.md || exit 1
+          echo "Project Templates OK"

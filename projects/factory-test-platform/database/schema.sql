@@ -1,0 +1,14 @@
+-- Factory Test Platform Database Schema Demo (PostgreSQL)
+
+CREATE TABLE IF NOT EXISTS test_users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS test_logs (
+    id SERIAL PRIMARY KEY,
+    user_id INT REFERENCES test_users(id),
+    action VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
