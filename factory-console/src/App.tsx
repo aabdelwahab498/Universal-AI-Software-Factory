@@ -2,12 +2,14 @@
 import React, { useState } from 'react';
 import { DashboardView } from './components/DashboardView';
 import { ProjectsView } from './components/ProjectsView';
+import { GenerationView } from './components/GenerationView';
 import { ExecutionsView } from './components/ExecutionsView';
 import { AgentsView } from './components/AgentsView';
 import { ApprovalsView } from './components/ApprovalsView';
 import { MemoryView } from './components/MemoryView';
 import { QualityView } from './components/QualityView';
 import { SecurityView } from './components/SecurityView';
+import { FinOpsView } from './components/FinOpsView';
 
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -16,12 +18,14 @@ export const App: React.FC = () => {
     switch (activeTab) {
       case 'dashboard': return <DashboardView />;
       case 'projects': return <ProjectsView />;
+      case 'generation': return <GenerationView />;
       case 'executions': return <ExecutionsView />;
       case 'agents': return <AgentsView />;
       case 'approvals': return <ApprovalsView />;
       case 'memory': return <MemoryView />;
       case 'quality': return <QualityView />;
       case 'security': return <SecurityView />;
+      case 'finops': return <FinOpsView />;
       default: return <DashboardView />;
     }
   };
@@ -66,12 +70,14 @@ export const App: React.FC = () => {
 const navItems = [
   { id: 'dashboard', label: 'Dashboard' },
   { id: 'projects', label: 'Projects' },
-  { id: 'executions', label: 'Executions' },
+  { id: 'generation', label: 'Generation Engine' },
+  { id: 'executions', label: 'Executions & DAG' },
   { id: 'agents', label: 'Agent Observability' },
   { id: 'approvals', label: 'Approval Gates' },
   { id: 'memory', label: 'Memory Explorer' },
   { id: 'quality', label: 'Quality Scorecards' },
-  { id: 'security', label: 'Security Logs' }
+  { id: 'security', label: 'Security Logs' },
+  { id: 'finops', label: 'FinOps & SLA' }
 ];
 
 export default App;
