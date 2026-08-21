@@ -1,0 +1,262 @@
+"""
+Autonomous Verification Domain Models (v1.0.0)
+Defines CompilationTarget, CompilationResult, CompilationError, BuildArtifact,
+UnitTestResult, IntegrationTestResult, RepairSuggestion, RepairAction,
+VerificationReport, VerificationSummary, and VerificationMetrics.
+"""
+
+from __future__ import annotations
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from typing import Dict, Any, List, Optional
+
+
+@dataclass
+class CompilationTarget:
+    """Represents a target application module/solution to compile."""
+    target_name: str
+    platform: str  # FLUTTER, REACT, ASPNET, FASTAPI
+    root_dir: str
+    entry_point: str = ""
+    build_flags: List[str] = field(default_factory=list)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "target_name": self.target_name,
+            "platform": self.platform,
+            "root_dir": self.root_dir,
+            "entry_point": self.entry_point,
+            "build_flags": self.build_flags
+        }
+
+
+@dataclass
+class CompilationError:
+    """Represents a single build/compilation error or warning."""
+    file_path: str
+    message: str
+    line_number: int = 0
+    column_number: int = 0
+    error_code: str = ""
+    severity: str = "ERROR"  # ERROR, WARNING, INFO
+    error_type: str = "COMPILATION"  # MISSING_IMPORT, SYNTAX, TYPE_MISMATCH, UNRESOLVED_SYMBOL
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "file_path": self.file_path,
+            "line_number": self.line_number,
+            "column_number": self.column_number,
+            "error_code": self.error_code,
+            "message": self.message,
+            "severity": self.severity,
+            "error_type": self.error_type
+        }
+
+
+@dataclass
+class BuildArtifact:
+    """Represents a compiled output binary, bundle, or asset."""
+    artifact_name: str
+    artifact_type: str  # BINARY, DLL, BUNDLE, WHEEL, DOCKER_IMAGE
+    file_path: str
+    size_bytes: int = 0
+    hash_digest: str = ""
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "artifact_name": self.artifact_name,
+            "artifact_type": self.artifact_type,
+            "file_path": self.file_path,
+            "size_bytes": self.size_bytes,
+            "hash_digest": self.hash_digest
+        }
+
+
+@dataclass
+class CompilationResult:
+    """Result of compiling a project or solution."""
+    is_successful: bool
+    target: CompilationTarget
+    artifacts: List[BuildArtifact] = field(default_factory=list)
+    errors: List[CompilationError] = field(default_factory=list)
+    warnings: List[CompilationError] = field(default_factory=list)
+    compilation_time_ms: float = 0.0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "is_successful": self.is_successful,
+            "target": self.target.to_dict(),
+            "artifacts": [a.to_dict() for a in self.artifacts],
+            "errors": [e.to_dict() for e in self.errors],
+            "warnings": [w.to_dict() for w in self.warnings],
+            "compilation_time_ms": self.compilation_time_ms
+        }
+
+
+@dataclass
+class UnitTestResult:
+    """Result of unit test suite execution."""
+    suite_name: str
+    platform: str
+    total_tests: int
+    passed_tests: int
+    failed_tests: int
+    skipped_tests: int = 0
+    execution_time_ms: float = 0.0
+    failure_details: List[Dict[str, str]] = field(default_factory=list)
+
+    @property
+    def is_successful(self) -> bool:
+        return self.failed_tests == 0 and self.total_tests > 0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "suite_name": self.suite_name,
+            "platform": self.platform,
+            "is_successful": self.is_successful,
+            "total_tests": self.total_tests,
+            "passed_tests": self.passed_tests,
+            "failed_tests": self.failed_tests,
+            "skipped_tests": self.skipped_tests,
+            "execution_time_ms": self.execution_time_ms,
+            "failure_details": self.failure_details
+        }
+
+
+@dataclass
+class IntegrationTestResult:
+    """Result of integration test execution (REST, Auth, Repositories, DB, AI)."""
+    endpoint_or_scenario: str
+    category: str  # REST_API, AUTHENTICATION, REPOSITORY, DATABASE, AI_ENDPOINT
+    is_successful: bool
+    response_status: int = 200
+    execution_time_ms: float = 0.0
+    error_message: str = ""
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "endpoint_or_scenario": self.endpoint_or_scenario,
+            "category": self.category,
+            "is_successful": self.is_successful,
+            "response_status": self.response_status,
+            "execution_time_ms": self.execution_time_ms,
+            "error_message": self.error_message
+        }
+
+
+@dataclass
+class RepairSuggestion:
+    """Represents an automated repair suggestion generated by diagnostic engine."""
+    issue_id: str
+    issue_type: str  # MISSING_IMPORT, MISSING_PACKAGE, BROKEN_DI, ROUTE_MISMATCH, NULLABILITY, TYPE_MISMATCH
+    target_file: str
+    description: str
+    proposed_action: str
+    confidence_score: float = 1.0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "issue_id": self.issue_id,
+            "issue_type": self.issue_type,
+            "target_file": self.target_file,
+            "description": self.description,
+            "proposed_action": self.proposed_action,
+            "confidence_score": self.confidence_score
+        }
+
+
+@dataclass
+class RepairAction:
+    """Represents an executed automated code repair action."""
+    action_id: str
+    action_type: str
+    target_file: str
+    applied_successfully: bool
+    message: str
+    diff_or_change: str = ""
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "action_id": self.action_id,
+            "action_type": self.action_type,
+            "target_file": self.target_file,
+            "applied_successfully": self.applied_successfully,
+            "message": self.message,
+            "diff_or_change": self.diff_or_change
+        }
+
+
+@dataclass
+class VerificationMetrics:
+    """Metrics compiled during verification pipeline execution."""
+    total_compilation_time_ms: float = 0.0
+    test_coverage_percent: float = 100.0
+    total_issues_detected: int = 0
+    total_issues_repaired: int = 0
+    architecture_compliance_score: float = 100.0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "total_compilation_time_ms": self.total_compilation_time_ms,
+            "test_coverage_percent": self.test_coverage_percent,
+            "total_issues_detected": self.total_issues_detected,
+            "total_issues_repaired": self.total_issues_repaired,
+            "architecture_compliance_score": self.architecture_compliance_score
+        }
+
+
+@dataclass
+class VerificationSummary:
+    """High-level summary of verification status and quality gates."""
+    compilation_passed: bool
+    unit_tests_passed: bool
+    integration_tests_passed: bool
+    static_analysis_passed: bool
+    architecture_score: float
+    repair_attempts_used: int
+    certified: bool
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "compilation_passed": self.compilation_passed,
+            "unit_tests_passed": self.unit_tests_passed,
+            "integration_tests_passed": self.integration_tests_passed,
+            "static_analysis_passed": self.static_analysis_passed,
+            "architecture_score": self.architecture_score,
+            "repair_attempts_used": self.repair_attempts_used,
+            "certified": self.certified
+        }
+
+
+@dataclass
+class VerificationReport:
+    """Master report emitted by Verification Engine upon pipeline completion."""
+    application_name: str
+    status: str  # SUCCESS, WARNING, BLOCKED
+    quality_score: float  # 0.0 to 100.0
+    summary: VerificationSummary
+    metrics: VerificationMetrics
+    compilation_results: List[CompilationResult] = field(default_factory=list)
+    unit_test_results: List[UnitTestResult] = field(default_factory=list)
+    integration_test_results: List[IntegrationTestResult] = field(default_factory=list)
+    repair_actions: List[RepairAction] = field(default_factory=list)
+    certification_summary: str = ""
+    generated_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+    report_id: str = field(default_factory=lambda: str(uuid.uuid4()))
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "report_id": self.report_id,
+            "application_name": self.application_name,
+            "status": self.status,
+            "quality_score": self.quality_score,
+            "summary": self.summary.to_dict(),
+            "metrics": self.metrics.to_dict(),
+            "compilation_results": [c.to_dict() for c in self.compilation_results],
+            "unit_test_results": [u.to_dict() for u in self.unit_test_results],
+            "integration_test_results": [i.to_dict() for i in self.integration_test_results],
+            "repair_actions": [r.to_dict() for r in self.repair_actions],
+            "certification_summary": self.certification_summary,
+            "generated_at": self.generated_at
+        }

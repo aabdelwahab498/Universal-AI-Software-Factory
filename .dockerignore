@@ -1,0 +1,15 @@
+.git
+.gitignore
+.dockerignore
+.pytest_cache
+.vscode
+.factory_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+scratch/
+tmp_out/
+tmp_hash_test/
+*.log
+*.sqlite3

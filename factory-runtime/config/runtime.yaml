@@ -1,0 +1,27 @@
+runtime_version: 0.2.0
+
+worker_count: 4
+
+timeouts:
+  task_seconds: 300
+  workflow_seconds: 3600
+
+retry_policy:
+  max_retries: 3
+  backoff_factor: 1.5
+
+checkpoint_interval:
+  seconds: 60
+  enabled: true
+
+logging:
+  level: INFO
+  format: json
+
+telemetry:
+  enabled: true
+  prometheus_port: 9090
+
+provider_defaults:
+  default_provider: gemini
+  default_model: gemini-1.5-pro

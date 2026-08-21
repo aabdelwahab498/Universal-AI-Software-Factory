@@ -1,0 +1,6 @@
+factory_version: 0.1.0
+
+paths:
+  agents: agents
+  projects: projects
+  workflows: factory-core/workflows

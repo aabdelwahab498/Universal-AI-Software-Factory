@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Api/Api.csproj" />
+    <Project Path="src/Application/Application.csproj" />
+    <Project Path="src/Domain/Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/CrmBackend.UnitTests/">
+    <Project Path="tests/CrmBackend.UnitTests/UnitTests.csproj" />
+  </Folder>
+</Solution>

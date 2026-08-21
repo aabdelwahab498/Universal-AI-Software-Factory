@@ -1,0 +1,7 @@
+[tool.pyright]
+extraPaths = [
+    "C:/Users/USER/AppData/Roaming/Python/Python314/site-packages"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

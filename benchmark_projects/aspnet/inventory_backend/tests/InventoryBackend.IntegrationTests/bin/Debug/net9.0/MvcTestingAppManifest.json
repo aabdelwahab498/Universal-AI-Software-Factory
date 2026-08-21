@@ -1,0 +1,6 @@
+{
+  "Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\USER\\Universal-AI-Software-Factory\\benchmark_projects\\aspnet\\inventory_backend\\src\\Api",
+  "Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\USER\\Universal-AI-Software-Factory\\benchmark_projects\\aspnet\\inventory_backend\\src\\Application",
+  "Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\USER\\Universal-AI-Software-Factory\\benchmark_projects\\aspnet\\inventory_backend\\src\\Domain",
+  "Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\USER\\Universal-AI-Software-Factory\\benchmark_projects\\aspnet\\inventory_backend\\src\\Infrastructure"
+}

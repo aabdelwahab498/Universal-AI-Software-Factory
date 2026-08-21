@@ -1,0 +1,134 @@
+{
+  "project_name": "AcceptanceCRMProduct",
+  "description": "Deterministic end-to-end acceptance CRM project specification for Universal AI Software Factory v0.19.1 Step 4.6.",
+  "spec_version": "1.0.0",
+  "factory_version": "0.20.18",
+  "domain": {
+    "entities": [
+      {
+        "entity_name": "Customer",
+        "description": "Customer entity representing business clients.",
+        "fields": [
+          {
+            "field_name": "id",
+            "field_type": "uuid",
+            "is_primary_key": true,
+            "is_required": true,
+            "description": "Primary key ID"
+          },
+          {
+            "field_name": "name",
+            "field_type": "string",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Customer full name"
+          },
+          {
+            "field_name": "email",
+            "field_type": "string",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Customer contact email"
+          },
+          {
+            "field_name": "role",
+            "field_type": "string",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Role for RBAC (Admin or User)"
+          }
+        ],
+        "relationships": []
+      },
+      {
+        "entity_name": "Ticket",
+        "description": "Support ticket entity for customer requests.",
+        "fields": [
+          {
+            "field_name": "id",
+            "field_type": "uuid",
+            "is_primary_key": true,
+            "is_required": true,
+            "description": "Primary key ID"
+          },
+          {
+            "field_name": "title",
+            "field_type": "string",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Ticket summary title"
+          },
+          {
+            "field_name": "status",
+            "field_type": "string",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Ticket lifecycle status"
+          },
+          {
+            "field_name": "customer_id",
+            "field_type": "uuid",
+            "is_primary_key": false,
+            "is_required": true,
+            "description": "Foreign key to Customer"
+          }
+        ],
+        "relationships": []
+      }
+    ],
+    "relationships": [
+      {
+        "from_entity": "Ticket",
+        "to_entity": "Customer",
+        "relationship_type": "one_to_many",
+        "foreign_key": "customer_id"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "platform": "web",
+      "framework": "react",
+      "language": "typescript",
+      "api_client_strategy": "axios",
+      "state_management": "zustand"
+    }
+  ],
+  "backend": {
+    "language": "python",
+    "framework": "fastapi",
+    "runtime_version": "python3.11"
+  },
+  "database": {
+    "engine": "postgresql",
+    "migration_strategy": "alembic"
+  },
+  "auth": {
+    "enabled": true,
+    "type": "jwt",
+    "header_name": "Authorization"
+  },
+  "ai": {
+    "enabled": true,
+    "provider": "gemini",
+    "model_family": "gemini-1.5-pro",
+    "capabilities": ["text_generation", "sentiment_analysis"]
+  },
+  "infrastructure": {
+    "cache_provider": "redis",
+    "object_storage": "s3",
+    "messaging_provider": null
+  },
+  "deployment": {
+    "target": "docker_compose",
+    "ports": {
+      "api": 8000,
+      "db": 5432
+    }
+  },
+  "generation_policy": {
+    "deterministic": true,
+    "overwrite": true,
+    "strict_mode": true
+  }
+}
